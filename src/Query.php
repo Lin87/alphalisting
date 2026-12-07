@@ -660,11 +660,14 @@ class Query {
 		// $section can come straight from a shortcode attribute, so drop any candidate
 		// that would traverse out of the theme directory before it reaches `require`.
 		// Backslashes are path separators on Windows; normalize so validate_file() sees them.
+		// A NUL byte is dropped too: locate_template() hands each name to file_exists(),
+		// which throws a ValueError on NUL bytes from PHP 8.6 on.
 		$templates = array_values(
 			array_filter(
 				$templates,
 				function( string $template ): bool {
-					return 0 === validate_file( str_replace( '\\', '/', $template ) );
+					return false === strpos( $template, "\0" )
+						&& 0 === validate_file( str_replace( '\\', '/', $template ) );
 				}
 			)
 		);

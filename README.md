@@ -69,7 +69,7 @@ Comprehensive documentation is now available:
 * Security: A very long custom alphabet or a very long title can no longer slow the site down.
 * Security: Listings shown inside the WordPress admin area, for example by page builders, no longer include other authors' unpublished drafts. They now match what site visitors see.
 * New: Block add-ons can now add their own settings to the block's "Layout" panel.
-* Change: Ready for WordPress 7.2 and PHP 8.5. Unrealistically large column settings are now capped instead of causing PHP warnings.
+* Change: Ready for WordPress 7.2, PHP 8.5, and PHP 8.6. The plugin no longer uses PHP features that PHP 8.6 retires, and unrealistically large column settings are now capped instead of causing PHP warnings.
 * Change: WordPress 6.6 or newer is now required, because the block editor needs it.
 
 ### 4.6.2 ###

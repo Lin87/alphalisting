@@ -85,8 +85,9 @@ class Strings {
 	}
 
 	/**
-	 * Perform a multibyte split operation if mbstring is loaded, else use explode.
+	 * Split a string into trimmed, non-empty fields.
 	 *
+	 * @since 4.6.3 No longer uses mb_split(), which PHP 8.6 deprecates.
 	 * @param string            $separator The character to mark each field.
 	 * @param string|array|null $value     The multibyte string to explode, or an array to pass through.
 	 * @return array<string> The fields extracted from $value by exploding.
@@ -94,12 +95,18 @@ class Strings {
 	public static function maybe_mb_split( string $separator, $value = null ): array {
 		$result = array();
 		if ( is_string( $value ) ) {
-			// The Symfony polyfill does not provide mb_split(), and neither does an
-			// mbstring built without regex support; every caller splits on ',' anyway.
-			if ( function_exists( 'mb_split' ) ) {
-				$result = mb_split( $separator, $value );
-			} else {
+			// No mb_split(): it is deprecated in PHP 8.6, missing from the Symfony polyfill
+			// and from mbstring builds without regex support, and returns false on invalid
+			// UTF-8. A literal separator such as ',' -- every caller in this plugin -- can
+			// never match inside a multibyte UTF-8 character, so explode() gives the same
+			// fields. A regex separator from third-party code uses PCRE in UTF-8 mode.
+			if ( '' !== $separator && strlen( $separator ) === strcspn( $separator, '\\^$.[]|()?*+{}' ) ) {
 				$result = explode( $separator, $value );
+			} else {
+				$result = preg_split( '/' . str_replace( '/', '\\/', $separator ) . '/u', $value );
+				if ( ! is_array( $result ) ) {
+					$result = '' === $separator ? array( $value ) : explode( $separator, $value );
+				}
 			}
 		} elseif ( is_array( $value ) ) {
 			$result = $value;
