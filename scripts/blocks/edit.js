@@ -29,12 +29,9 @@ import Extensions from '../components/Extensions';
 import AZInspectorControls from '../components/AZInspectorControls';
 import PostParent from '../components/PostParent';
 
-// Prefer the stable export when WordPress promotes these components, so a future
-// release that drops the __experimental name does not break the inspector.
 const UnitControl = wpComponents.UnitControl ?? wpComponents.__experimentalUnitControl;
 const Spacer = wpComponents.Spacer ?? wpComponents.__experimentalSpacer;
 
-// Post types never offered in the post type selector.
 const EXCLUDED_POST_TYPES = [ 'attachment' ];
 
 /**
@@ -290,9 +287,7 @@ const sanitizePostTypeList = ( values ) => {
 
 const A_Z_Listing_Edit = ( { attributes, setAttributes } ) => {
 	const blockProps = useBlockProps();
-	// Select the raw store values and derive below: building new arrays inside
-	// useSelect() made it return a different value on every call, which re-rendered
-	// the block on any store change and logs a warning in SCRIPT_DEBUG.
+	// Derive outside useSelect(): returning new arrays from it re-renders on every store change.
 	const { rawPostTypes, rawTaxonomies } = useSelect( ( select ) => {
 		const { getPostTypes, getTaxonomies } = select( coreStore );
 		return {

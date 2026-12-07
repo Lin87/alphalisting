@@ -75,10 +75,8 @@ class PostsQuery extends Query {
 					)
 				);
 				if ( is_admin() && ! isset( $query['post_status'] ) ) {
-					// In admin context (admin-ajax, used by page builders to render
-					// shortcodes) WP_Query's default statuses add every author's drafts,
-					// pending, and scheduled posts. Match the front end instead: public
-					// statuses plus the private posts the viewer can read.
+					// In admin context WP_Query's default statuses include every author's
+					// drafts; match the front end instead.
 					$query['post_status'] = array_merge( array_values( get_post_stati( array( 'public' => true ) ) ), array( 'private' ) );
 					$query['perm']        = 'readable';
 				}

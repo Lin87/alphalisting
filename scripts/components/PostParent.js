@@ -19,8 +19,7 @@ import { useState, useMemo } from '@wordpress/element';
 import { useSelect } from '@wordpress/data';
 import { buildTermsTree } from './utils/terms';
 
-// One shared instance so useSelect() returns a stable value for non-hierarchical
-// types instead of a new array on every store change.
+// Shared so useSelect() returns a stable value instead of a new array each call.
 const EMPTY_ARRAY = [];
 
 function getTitle( post ) {

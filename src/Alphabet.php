@@ -189,15 +189,12 @@ class Alphabet {
 	 * @return array<string,string> Each character, prefixed with `__`, mapped to its group character.
 	 */
 	private static function build_keyed_alphabet( array $alphabet_groups ): array {
-		// Plain loops rather than array_reduce(): the reducer's carry is shared with
-		// array_reduce() itself, so every write copied the whole map, which made a long
-		// `alphabet` attribute quadratic. The result is unchanged: each character keeps
-		// the position of its first occurrence and the group of its last.
+		// Plain loops: writing to an array_reduce() carry copies the whole map on every
+		// step, which is quadratic for a long `alphabet` attribute.
 		$keyed_alphabet = array();
 		foreach ( $alphabet_groups as $group_as_string ) {
 			$group_as_array = Strings::mb_string_to_array( (string) $group_as_string );
 			if ( empty( $group_as_array ) ) {
-				// An empty group (`A,,B`) contributes no characters.
 				continue;
 			}
 			$group_index_character = $group_as_array[0];

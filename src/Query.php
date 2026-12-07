@@ -623,9 +623,7 @@ class Query {
 	public function the_listing() {
 		global $post;
 
-		// alphalisting_cache() hands the same instance to every template tag that
-		// shares a query, so a previous full render (or a procedural loop) may have
-		// left the offsets at the end. A full listing always starts from the top.
+		// alphalisting_cache() shares this instance, so an earlier loop may have left the offsets at the end.
 		$this->rewind();
 
 		if ( 'terms' === $this->type ) {
@@ -660,8 +658,7 @@ class Query {
 		// $section can come straight from a shortcode attribute, so drop any candidate
 		// that would traverse out of the theme directory before it reaches `require`.
 		// Backslashes are path separators on Windows; normalize so validate_file() sees them.
-		// A NUL byte is dropped too: locate_template() hands each name to file_exists(),
-		// which throws a ValueError on NUL bytes from PHP 8.6 on.
+		// NUL bytes too: file_exists() in locate_template() throws a ValueError on them from PHP 8.6.
 		$templates = array_values(
 			array_filter(
 				$templates,
@@ -800,9 +797,8 @@ class Query {
 		$this->current_letter_items = array();
 		$key                        = $this->alphabet->get_key_for_offset( $this->current_letter_offset );
 		if ( isset( $this->matched_item_indices[ $key ] ) ) {
-			// Copy, not reference: with a reference, the `= array()` reset above wrote
-			// through it on the next call and emptied the previous letter's items in
-			// the stored index, so a later render of this instance lost them.
+			// Copy, not reference: the `= array()` reset above would write through a reference
+			// and empty this letter in the stored index.
 			$this->current_letter_items = $this->matched_item_indices[ $key ];
 		}
 		++$this->current_letter_offset;

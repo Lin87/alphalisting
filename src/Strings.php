@@ -32,12 +32,8 @@ class Strings {
 			return array();
 		}
 
-		// mb_substr() rescans from the start of the string for every character, which
-		// is quadratic: a long `alphabet` attribute or title could tie up a worker
-		// for minutes. mb_str_split() makes one pass with the same internal encoding.
-		// It keeps invalid byte sequences where mb_substr() substitutes them, so an
-		// invalid string is first scrubbed with the same substitution (native mbstring
-		// only -- the polyfill has no matching mb_scrub()), else takes the original path.
+		// mb_substr() per character is quadratic. Invalid strings are scrubbed to match its
+		// substitution; the polyfill has no mb_scrub(), so they take the loop below.
 		if ( function_exists( 'mb_str_split' ) && function_exists( 'mb_check_encoding' ) ) {
 			$characters = null;
 			if ( mb_check_encoding( $string ) ) {
@@ -95,11 +91,8 @@ class Strings {
 	public static function maybe_mb_split( string $separator, $value = null ): array {
 		$result = array();
 		if ( is_string( $value ) ) {
-			// No mb_split(): it is deprecated in PHP 8.6, missing from the Symfony polyfill
-			// and from mbstring builds without regex support, and returns false on invalid
-			// UTF-8. A literal separator such as ',' -- every caller in this plugin -- can
-			// never match inside a multibyte UTF-8 character, so explode() gives the same
-			// fields. A regex separator from third-party code uses PCRE in UTF-8 mode.
+			// Not mb_split() (deprecated in PHP 8.6). A literal separator cannot match inside a
+			// multibyte UTF-8 character, so explode() splits identically.
 			if ( '' !== $separator && strlen( $separator ) === strcspn( $separator, '\\^$.[]|()?*+{}' ) ) {
 				$result = explode( $separator, $value );
 			} else {

@@ -118,9 +118,7 @@ class Columns extends Extension {
 
 		if ( is_numeric( $value ) ) {
 			$number = (float) $value;
-			// Out-of-range values clamp exactly as below; deciding them here keeps INF
-			// and huge values (`1e999`, `-1e30`) away from the (int) cast, which is
-			// meaningless for them and a warning from PHP 8.5 on.
+			// Clamp before the (int) cast: INF and huge values (`1e999`) are not representable.
 			if ( $number < self::MIN_COLUMN_COUNT ) {
 				return self::MIN_COLUMN_COUNT;
 			}

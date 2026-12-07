@@ -386,8 +386,6 @@ function alphalisting_cache_key( $query, string $type ): string {
 	if ( is_object( $query ) ) {
 		// Objects (\WP_Query, Query) are identified by instance rather than serialized:
 		// they can hold the full post set, which would make hashing them expensive.
-		// spl_object_id(), not spl_object_hash(): the latter is deprecated in PHP 8.6.
-		// The key is private to this request's store, so its format does not matter.
 		return $type . ':obj' . spl_object_id( $query );
 	}
 
