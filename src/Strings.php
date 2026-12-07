@@ -32,6 +32,24 @@ class Strings {
 			return array();
 		}
 
+		// mb_substr() rescans from the start of the string for every character, which
+		// is quadratic: a long `alphabet` attribute or title could tie up a worker
+		// for minutes. mb_str_split() makes one pass with the same internal encoding.
+		// It keeps invalid byte sequences where mb_substr() substitutes them, so an
+		// invalid string is first scrubbed with the same substitution (native mbstring
+		// only -- the polyfill has no matching mb_scrub()), else takes the original path.
+		if ( function_exists( 'mb_str_split' ) && function_exists( 'mb_check_encoding' ) ) {
+			$characters = null;
+			if ( mb_check_encoding( $string ) ) {
+				$characters = mb_str_split( $string );
+			} elseif ( extension_loaded( 'mbstring' ) && function_exists( 'mb_scrub' ) ) {
+				$characters = mb_str_split( mb_scrub( $string ) );
+			}
+			if ( is_array( $characters ) ) {
+				return $characters;
+			}
+		}
+
 		if ( extension_loaded( 'mbstring' ) || class_exists( '\\Symfony\\Polyfill\\Mbstring\\Mbstring' ) ) {
 			return array_map(
 				/**

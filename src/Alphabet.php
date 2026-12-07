@@ -189,38 +189,23 @@ class Alphabet {
 	 * @return array<string,string> Each character, prefixed with `__`, mapped to its group character.
 	 */
 	private static function build_keyed_alphabet( array $alphabet_groups ): array {
-		return array_reduce(
-			$alphabet_groups,
-			/**
-			 * Closure to extract the alphabet groups
-			 *
-			 * @param array<string,string> $carry
-			 * @param string $group_as_string
-			 * @return array<string,string>
-			 */
-			function( array $carry, string $group_as_string ): array {
-				$group_as_array        = Strings::mb_string_to_array( $group_as_string );
-				$group_index_character = $group_as_array[0];
-				$group_as_array        = array_reduce(
-					$group_as_array,
-					/**
-					 * Closure to extract the letters from each alphabet group
-					 *
-					 * @param array<string,string> $group_carry
-					 * @param string $character
-					 * @return array<string,string>
-					 */
-					function( array $group_carry, string $character ) use ( $group_index_character ) {
-						$character                 = "__$character";
-						$group_carry[ $character ] = $group_index_character;
-						return $group_carry;
-					},
-					array()
-				);
-				return array_merge( $carry, $group_as_array );
-			},
-			array()
-		);
+		// Plain loops rather than array_reduce(): the reducer's carry is shared with
+		// array_reduce() itself, so every write copied the whole map, which made a long
+		// `alphabet` attribute quadratic. The result is unchanged: each character keeps
+		// the position of its first occurrence and the group of its last.
+		$keyed_alphabet = array();
+		foreach ( $alphabet_groups as $group_as_string ) {
+			$group_as_array = Strings::mb_string_to_array( (string) $group_as_string );
+			if ( empty( $group_as_array ) ) {
+				// An empty group (`A,,B`) contributes no characters.
+				continue;
+			}
+			$group_index_character = $group_as_array[0];
+			foreach ( $group_as_array as $character ) {
+				$keyed_alphabet[ "__$character" ] = $group_index_character;
+			}
+		}
+		return $keyed_alphabet;
 	}
 
 	/**
