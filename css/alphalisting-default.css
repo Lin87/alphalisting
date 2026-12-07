@@ -198,6 +198,7 @@ div.letter-section div.back-to-top {
   display: flex;
   align-items: center;
   justify-content: end;
+  margin-top: 1em;
 }
 div.letter-section div.back-to-top a {
   display: flex;

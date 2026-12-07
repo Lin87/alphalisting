@@ -2,24 +2,24 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: AlphaListing 4.6.2\n"
+"Project-Id-Version: AlphaListing 4.6.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/alphalisting\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-26T18:30:26+00:00\n"
+"POT-Creation-Date: 2026-12-07T17:24:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: alphalisting\n"
 
 #. Plugin Name of the plugin
 #: alphalisting.php:3
-#: scripts/blocks/edit.js:927
-#: scripts/blocks/edit.js:943
-#: scripts/blocks/edit.js:951
-#: scripts/blocks/index.js:91
+#: scripts/blocks/edit.js:949
+#: scripts/blocks/edit.js:965
+#: scripts/blocks/edit.js:973
+#: scripts/blocks/index.js:95
 msgid "AlphaListing"
 msgstr ""
 
@@ -131,12 +131,12 @@ msgid "Display posts or terms?"
 msgstr ""
 
 #: widgets/class-alphalisting-widget.php:178
-#: scripts/blocks/edit.js:80
+#: scripts/blocks/edit.js:87
 msgid "Posts"
 msgstr ""
 
 #: widgets/class-alphalisting-widget.php:182
-#: scripts/blocks/edit.js:579
+#: scripts/blocks/edit.js:593
 msgid "Taxonomy terms"
 msgstr ""
 
@@ -173,7 +173,7 @@ msgid "Terms to exclude (IDs)"
 msgstr ""
 
 #: widgets/class-alphalisting-widget.php:295
-#: scripts/blocks/edit.js:658
+#: scripts/blocks/edit.js:672
 msgid "Hide empty terms"
 msgstr ""
 
@@ -189,190 +189,190 @@ msgstr ""
 msgid "Invalid request payload."
 msgstr ""
 
-#: scripts/blocks/edit.js:81
+#: scripts/blocks/edit.js:88
 msgid "Taxonomy Terms"
 msgstr ""
 
-#: scripts/blocks/edit.js:350
+#: scripts/blocks/edit.js:364
 msgid "You must set a taxonomy when display mode is set to 'terms'."
 msgstr ""
 
-#: scripts/blocks/edit.js:500
+#: scripts/blocks/edit.js:514
 msgid "Listing selection"
 msgstr ""
 
-#: scripts/blocks/edit.js:505
+#: scripts/blocks/edit.js:519
 msgid "Display mode"
 msgstr ""
 
-#: scripts/blocks/edit.js:522
+#: scripts/blocks/edit.js:536
 msgid "Post Type"
 msgstr ""
 
-#: scripts/blocks/edit.js:523
+#: scripts/blocks/edit.js:537
 msgid "Select the post types to display. Hold Ctrl to select multiple."
 msgstr ""
 
-#: scripts/blocks/edit.js:557
+#: scripts/blocks/edit.js:571
 msgid "Taxonomy"
 msgstr ""
 
-#: scripts/blocks/edit.js:595
+#: scripts/blocks/edit.js:609
 msgid "Exclude post IDs"
 msgstr ""
 
-#: scripts/blocks/edit.js:602
+#: scripts/blocks/edit.js:616
 msgid "Provide numeric post IDs to omit from the listing."
 msgstr ""
 
-#: scripts/blocks/edit.js:611
+#: scripts/blocks/edit.js:625
 msgid "Parent term (slug or ID)"
 msgstr ""
 
-#: scripts/blocks/edit.js:627
+#: scripts/blocks/edit.js:641
 msgid "Exclude term IDs"
 msgstr ""
 
-#: scripts/blocks/edit.js:635
+#: scripts/blocks/edit.js:649
 msgid "Provide numeric term IDs to omit from the listing."
 msgstr ""
 
-#: scripts/blocks/edit.js:645
+#: scripts/blocks/edit.js:659
 msgid "Include all descendants"
 msgstr ""
 
-#: scripts/blocks/edit.js:646
+#: scripts/blocks/edit.js:660
 msgid "Include items from all levels below the selected parent."
 msgstr ""
 
-#: scripts/blocks/edit.js:674
+#: scripts/blocks/edit.js:688
 msgid "Display options"
 msgstr ""
 
-#: scripts/blocks/edit.js:679
+#: scripts/blocks/edit.js:693
 msgid "Alphabet"
 msgstr ""
 
-#: scripts/blocks/edit.js:689
+#: scripts/blocks/edit.js:703
 msgid "Numbers"
 msgstr ""
 
-#: scripts/blocks/edit.js:694
+#: scripts/blocks/edit.js:708
 msgid "Hide numbers"
 msgstr ""
 
-#: scripts/blocks/edit.js:701
+#: scripts/blocks/edit.js:715
 msgid "Prepend before alphabet"
 msgstr ""
 
-#: scripts/blocks/edit.js:708
+#: scripts/blocks/edit.js:722
 msgid "Append after alphabet"
 msgstr ""
 
-#: scripts/blocks/edit.js:727
+#: scripts/blocks/edit.js:741
 msgid "Group letters"
 msgstr ""
 
-#: scripts/blocks/edit.js:728
+#: scripts/blocks/edit.js:742
 msgid "The number of letters to include in a single group"
 msgstr ""
 
-#: scripts/blocks/edit.js:753
+#: scripts/blocks/edit.js:767
 msgid "Group numbers"
 msgstr ""
 
-#: scripts/blocks/edit.js:757
+#: scripts/blocks/edit.js:771
 msgid "Group 0-9 as a single letter"
 msgstr ""
 
-#: scripts/blocks/edit.js:779
+#: scripts/blocks/edit.js:793
 msgid "Display symbols entry first"
 msgstr ""
 
-#: scripts/blocks/edit.js:790
+#: scripts/blocks/edit.js:804
 msgid "Group by last word"
 msgstr ""
 
-#: scripts/blocks/edit.js:797
+#: scripts/blocks/edit.js:811
 msgid "Group and sort posts by the last word of their title."
 msgstr ""
 
-#: scripts/blocks/edit.js:805
+#: scripts/blocks/edit.js:819
 msgid "Ignore leading articles"
 msgstr ""
 
-#: scripts/blocks/edit.js:808
+#: scripts/blocks/edit.js:822
 msgid "Do not ignore articles"
 msgstr ""
 
-#: scripts/blocks/edit.js:809
+#: scripts/blocks/edit.js:823
 msgid "English (a, an, the)"
 msgstr ""
 
-#: scripts/blocks/edit.js:810
+#: scripts/blocks/edit.js:824
 msgid "French (le, la, les, un, une, des)"
 msgstr ""
 
-#: scripts/blocks/edit.js:811
+#: scripts/blocks/edit.js:825
 msgid "Spanish (el, la, los, las, un, una)"
 msgstr ""
 
-#: scripts/blocks/edit.js:812
+#: scripts/blocks/edit.js:826
 msgid "Italian (il, lo, la, i, gli, le, un, uno, una)"
 msgstr ""
 
-#: scripts/blocks/edit.js:820
+#: scripts/blocks/edit.js:834
 msgid "Not available while posts are grouped by their last word."
 msgstr ""
 
-#: scripts/blocks/edit.js:821
+#: scripts/blocks/edit.js:835
 msgid "Sort posts by the first word after a leading article. The full title is still displayed."
 msgstr ""
 
-#: scripts/blocks/edit.js:829
+#: scripts/blocks/edit.js:843
 msgid "Show back to top link"
 msgstr ""
 
-#: scripts/blocks/edit.js:839
+#: scripts/blocks/edit.js:853
 msgid "Listing ID"
 msgstr ""
 
-#: scripts/blocks/edit.js:840
+#: scripts/blocks/edit.js:854
 msgid "The HTML id attribute for this listing, used as the target for its anchor links. This is not a post or term ID."
 msgstr ""
 
-#: scripts/blocks/edit.js:858
+#: scripts/blocks/edit.js:872
 msgid "Layout"
 msgstr ""
 
-#: scripts/blocks/edit.js:860
+#: scripts/blocks/edit.js:877
 msgid "Columns"
 msgstr ""
 
-#: scripts/blocks/edit.js:874
+#: scripts/blocks/edit.js:891
 msgid "Column width"
 msgstr ""
 
-#: scripts/blocks/edit.js:890
+#: scripts/blocks/edit.js:907
 msgid "Column gap"
 msgstr ""
 
-#: scripts/blocks/edit.js:928
+#: scripts/blocks/edit.js:950
 msgid "The AlphaListing configuration is incomplete:"
 msgstr ""
 
-#: scripts/blocks/edit.js:945
+#: scripts/blocks/edit.js:967
 msgid "Error Loading the listing..."
 msgstr ""
 
-#: scripts/blocks/edit.js:953
+#: scripts/blocks/edit.js:975
 msgid "The listing has returned an empty page. This is likely an error."
 msgstr ""
 
-#: scripts/blocks/index.js:97
+#: scripts/blocks/index.js:101
 msgid "Show your posts in an alphabetically-ordered rolodex-style list"
 msgstr ""
 
-#: scripts/components/PostParent.js:116
+#: scripts/components/PostParent.js:119
 msgid "Parent post"
 msgstr ""
