@@ -622,6 +622,12 @@ class Query {
 	 */
 	public function the_listing() {
 		global $post;
+
+		// alphalisting_cache() hands the same instance to every template tag that
+		// shares a query, so a previous full render (or a procedural loop) may have
+		// left the offsets at the end. A full listing always starts from the top.
+		$this->rewind();
+
 		if ( 'terms' === $this->type ) {
 			if ( is_array( $this->taxonomy ) ) {
 				$section = join( '_', $this->taxonomy );
@@ -666,6 +672,19 @@ class Query {
 		_do_template( $this, locate_template( $templates ) );
 
 		wp_reset_postdata();
+	}
+
+	/**
+	 * Reset the letter and item loops to their initial state.
+	 *
+	 * @since 4.6.3
+	 * @return void
+	 */
+	private function rewind() {
+		$this->current_letter_offset = 0;
+		$this->current_item_offset   = 0;
+		$this->current_letter_items  = array();
+		$this->current_item          = null;
 	}
 
 	/**
@@ -778,7 +797,10 @@ class Query {
 		$this->current_letter_items = array();
 		$key                        = $this->alphabet->get_key_for_offset( $this->current_letter_offset );
 		if ( isset( $this->matched_item_indices[ $key ] ) ) {
-			$this->current_letter_items = &$this->matched_item_indices[ $key ];
+			// Copy, not reference: with a reference, the `= array()` reset above wrote
+			// through it on the next call and emptied the previous letter's items in
+			// the stored index, so a later render of this instance lost them.
+			$this->current_letter_items = $this->matched_item_indices[ $key ];
 		}
 		++$this->current_letter_offset;
 	}
