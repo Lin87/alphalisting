@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "02ab1495152538c4494082b02f237752",
+    "content-hash": "0d8cb9dbdea6a7e99010038f8d07f24a",
     "packages": [
         {
             "name": "symfony/polyfill-mbstring",
@@ -880,7 +880,7 @@
     "platform": {},
     "platform-dev": {},
     "platform-overrides": {
-        "php": "8.0"
+        "php": "8.3"
     },
     "plugin-api-version": "2.9.0"
 }

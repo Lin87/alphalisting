@@ -3,7 +3,7 @@
 **Contributors:** [eslin87](https://profiles.wordpress.org/eslin87/)  
 **Tags:** a to z, a-z, index, listing, widget  
 **Requires at least:** 6.6  
-**Requires PHP:** 8.0  
+**Requires PHP:** 8.3  
 **Tested up to:** 7.2  
 **Stable tag:** 4.6.3  
 **License:** GPLv2 or later  
@@ -28,7 +28,7 @@ This section describes how to install the plugin and get it working.
 ### Requirements ###
 
 1. WordPress 6.6 or higher is required.
-1. PHP 8.0 or higher is required.
+1. PHP 8.3 or higher is required.
 1. The plugin requires mbstring to be enabled in the PHP installation. Without this feature, the plugin may behave unexpectedly or fail.
 
 ### Instructions ###
@@ -71,6 +71,7 @@ Comprehensive documentation is now available:
 * New: Block add-ons can now add their own settings to the block's "Layout" panel.
 * Change: Ready for WordPress 7.2, PHP 8.5, and PHP 8.6. The plugin no longer uses PHP features that PHP 8.6 retires, and unrealistically large column settings are now capped instead of causing PHP warnings.
 * Change: WordPress 6.6 or newer is now required, because the block editor needs it.
+* Change: PHP 8.3 or newer is now required. Sites on older PHP versions keep their current version of the plugin until their server's PHP is upgraded.
 
 ### 4.6.2 ###
 

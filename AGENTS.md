@@ -8,7 +8,7 @@ This file tells AI coding agents how to work safely and effectively in this repo
 
 - **What this is:** A WordPress plugin that displays posts/pages/terms alphabetically (A–Z index), via a Gutenberg block, a shortcode, and a widget.
 - **Don't break:** The `[alphalisting]` shortcode attributes and behavior, the block's attributes, translations (`textdomain: alphalisting`), and public PHP hooks/filters — including their **legacy dashed aliases**.
-- **Runtime reqs:** PHP **≥ 8.0**, tested through **8.6** (`mbstring`, polyfilled by `symfony/polyfill-mbstring`), WordPress **≥ 6.6** (the block editor script needs `react-jsx-runtime`, added in 6.6), tested up to **7.2**.
+- **Runtime reqs:** PHP **≥ 8.3**, tested through **8.6** (`mbstring`, polyfilled by `symfony/polyfill-mbstring`), WordPress **≥ 6.6** (the block editor script needs `react-jsx-runtime`, added in 6.6), tested up to **7.2**.
 - **Current version:** `4.6.3`. It must match in **three** places: the `Version:` header in `alphalisting.php`, `Stable tag` in `readme.txt`, and `version` in `package.json`.
 - **There is no CI.** No `.github/` workflows exist — nothing runs on push. Local verification is the only gate.
 - **No regressions.** Nothing here is covered by tests, so a regression ships silently. See **No regressions** below.
@@ -182,7 +182,7 @@ Further gotchas for anything on this pair:
 
 ## Dev environment setup
 
-PHP ≥ 8.0 with `mbstring`; Node ≥ 18; Composer.
+PHP ≥ 8.3 with `mbstring`; Node ≥ 18; Composer.
 
 ```bash
 npm ci || npm install

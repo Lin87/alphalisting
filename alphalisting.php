@@ -11,7 +11,7 @@
  * Domain Path:     	/languages
  * Version:         	4.6.3
  * Requires at least:	6.6
- * Requires PHP:    	8.0
+ * Requires PHP:    	8.3
  * License:				GPLv2 or later
  *
  * @package         alphalisting
