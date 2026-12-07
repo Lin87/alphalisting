@@ -177,6 +177,12 @@ abstract class CssLengthCommon extends Extension {
 			$number = min( $number, self::MAX_PERCENT_VALUE );
 		}
 
+		// Units without a cap accept any digit string. Past PHP_INT_MAX the (int) cast
+		// in format_numeric_value() is meaningless, and a warning from PHP 8.5 on.
+		if ( ! is_finite( $number ) || $number >= PHP_INT_MAX ) {
+			return $default;
+		}
+
 		return $this->format_numeric_value( $number ) . $unit;
 	}
 

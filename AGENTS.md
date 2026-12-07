@@ -8,7 +8,7 @@ This file tells AI coding agents how to work safely and effectively in this repo
 
 - **What this is:** A WordPress plugin that displays posts/pages/terms alphabetically (A–Z index), via a Gutenberg block, a shortcode, and a widget.
 - **Don't break:** The `[alphalisting]` shortcode attributes and behavior, the block's attributes, translations (`textdomain: alphalisting`), and public PHP hooks/filters — including their **legacy dashed aliases**.
-- **Runtime reqs:** PHP **≥ 8.0** (`mbstring`, polyfilled by `symfony/polyfill-mbstring`), WordPress **≥ 6.0**, tested up to **7.1**.
+- **Runtime reqs:** PHP **≥ 8.0** (`mbstring`, polyfilled by `symfony/polyfill-mbstring`), WordPress **≥ 6.6** (the block editor script needs `react-jsx-runtime`, added in 6.6), tested up to **7.2**.
 - **Current version:** `4.6.2`. It must match in **three** places: the `Version:` header in `alphalisting.php`, `Stable tag` in `readme.txt`, and `version` in `package.json`.
 - **There is no CI.** No `.github/` workflows exist — nothing runs on push. Local verification is the only gate.
 - **No regressions.** Nothing here is covered by tests, so a regression ships silently. See **No regressions** below.
@@ -321,7 +321,7 @@ post preview or the `/wp/v2/block-renderer` REST endpoint, without publishing an
   that does not exist. Keep that filter, and keep any new candidate behind it. Current WordPress
   releases (7.1, and security backports such as 6.0.17 and 6.8.11) also refuse such paths inside
   `locate_template()` via `_wp_is_template_path_allowed()`, but older patch releases (e.g. 6.8.3)
-  do not, and `Requires at least: 6.0` means the plugin's own filter is what protects them.
+  do not, and `Requires at least: 6.6` means the plugin's own filter is what protects them.
 - **Attribute-driven type selection goes through the listable helpers.**
   `alphalisting_filter_listable_post_types()` / `alphalisting_filter_listable_taxonomies()` keep a
   type when it is viewable *or* public — a superset of what the block editor (`viewable`) and the

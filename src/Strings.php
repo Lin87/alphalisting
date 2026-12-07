@@ -94,7 +94,9 @@ class Strings {
 	public static function maybe_mb_split( string $separator, $value = null ): array {
 		$result = array();
 		if ( is_string( $value ) ) {
-			if ( extension_loaded( 'mbstring' ) || class_exists( '\\Symfony\\Polyfill\\Mbstring\\Mbstring' ) ) {
+			// The Symfony polyfill does not provide mb_split(), and neither does an
+			// mbstring built without regex support; every caller splits on ',' anyway.
+			if ( function_exists( 'mb_split' ) ) {
 				$result = mb_split( $separator, $value );
 			} else {
 				$result = explode( $separator, $value );

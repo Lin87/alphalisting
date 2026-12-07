@@ -19,6 +19,10 @@ import { useState, useMemo } from '@wordpress/element';
 import { useSelect } from '@wordpress/data';
 import { buildTermsTree } from './utils/terms';
 
+// One shared instance so useSelect() returns a stable value for non-hierarchical
+// types instead of a new array on every store change.
+const EMPTY_ARRAY = [];
+
 function getTitle( post ) {
 	return post?.title?.rendered
 		? post.title.rendered
@@ -52,7 +56,7 @@ export function PostParent( { pageId, postTypeSlug, onChange } ) {
 						: null,
 					items: isHierarchical
 						? getEntityRecords( 'postType', postTypeSlug, query )
-						: [],
+						: EMPTY_ARRAY,
 					postType: pType,
 				};
             },

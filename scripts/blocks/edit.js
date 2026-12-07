@@ -5,7 +5,8 @@
  */
 
 import { useEffect, useMemo } from '@wordpress/element';
-import { FormTokenField, PanelBody, Placeholder, RangeControl, SelectControl, Spinner, ToggleControl, TextControl, __experimentalUnitControl as UnitControl, __experimentalSpacer as Spacer } from '@wordpress/components';
+import * as wpComponents from '@wordpress/components';
+import { FormTokenField, PanelBody, Placeholder, RangeControl, SelectControl, Spinner, ToggleControl, TextControl } from '@wordpress/components';
 import * as ServerSideRenderModule from '@wordpress/server-side-render';
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
@@ -27,6 +28,14 @@ import Layout from '../components/Layout';
 import Extensions from '../components/Extensions';
 import AZInspectorControls from '../components/AZInspectorControls';
 import PostParent from '../components/PostParent';
+
+// Prefer the stable export when WordPress promotes these components, so a future
+// release that drops the __experimental name does not break the inspector.
+const UnitControl = wpComponents.UnitControl ?? wpComponents.__experimentalUnitControl;
+const Spacer = wpComponents.Spacer ?? wpComponents.__experimentalSpacer;
+
+// Post types never offered in the post type selector.
+const EXCLUDED_POST_TYPES = [ 'attachment' ];
 
 /**
  * Filters to kill any stale state when selections are changed in the editor
@@ -281,16 +290,25 @@ const sanitizePostTypeList = ( values ) => {
 
 const A_Z_Listing_Edit = ( { attributes, setAttributes } ) => {
 	const blockProps = useBlockProps();
-	const { postTypes, allTaxonomies } = useSelect( ( select ) => {
+	// Select the raw store values and derive below: building new arrays inside
+	// useSelect() made it return a different value on every call, which re-rendered
+	// the block on any store change and logs a warning in SCRIPT_DEBUG.
+	const { rawPostTypes, rawTaxonomies } = useSelect( ( select ) => {
 		const { getPostTypes, getTaxonomies } = select( coreStore );
-		const excludedPostTypes = [ 'attachment' ];
-		const filteredPostTypes = getPostTypes( { per_page: -1 } )?.filter(
-			( { viewable, slug } ) =>
-				viewable && ! excludedPostTypes.includes( slug )
-		);
-		const taxonomies = getTaxonomies() ?? [];
-		return { postTypes: filteredPostTypes, allTaxonomies: taxonomies };
-	} );
+		return {
+			rawPostTypes: getPostTypes( { per_page: -1 } ),
+			rawTaxonomies: getTaxonomies(),
+		};
+	}, [] );
+	const postTypes = useMemo(
+		() =>
+			rawPostTypes?.filter(
+				( { viewable, slug } ) =>
+					viewable && ! EXCLUDED_POST_TYPES.includes( slug )
+			),
+		[ rawPostTypes ]
+	);
+	const allTaxonomies = useMemo( () => rawTaxonomies ?? [], [ rawTaxonomies ] );
 
 	const postTypesMap = useMemo( () => {
 		if ( ! postTypes?.length ) return;

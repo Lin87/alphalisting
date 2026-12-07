@@ -101,6 +101,14 @@ class GutenBlock extends Singleton {
 		register_block_type(
 			'alphalisting/block',
 			array(
+				// Kept in step with registerBlockType() in scripts/blocks/index.js. Without
+				// `supports` here the server never registers the `align` attribute, so the
+				// editor preview (/wp/v2/block-renderer) rejected an aligned block.
+				'api_version'     => 3,
+				'supports'        => array(
+					'align' => true,
+					'html'  => false,
+				),
 				'editor_script'   => 'alphalisting-block-editor',
 				'editor_style'    => 'alphalisting-block-editor',
 				'style'           => 'alphalisting-block',

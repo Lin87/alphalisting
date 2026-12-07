@@ -10,7 +10,7 @@
  * Text Domain:     	alphalisting
  * Domain Path:     	/languages
  * Version:         	4.6.2
- * Requires at least:	6.0
+ * Requires at least:	6.6
  * Requires PHP:    	8.0
  * License:				GPLv2 or later
  *

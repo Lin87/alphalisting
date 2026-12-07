@@ -2,7 +2,7 @@
 
 Contributors: eslin87
 Tags: a to z, a-z, index, listing, widget
-Requires at least: 6.0
+Requires at least: 6.6
 Requires PHP: 8.0
 Tested up to: 7.1
 Stable tag: 4.6.2
