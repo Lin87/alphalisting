@@ -15,6 +15,7 @@ import edit from './edit';
 import globalAttributes from './attributes.json';
 import DisplayOptions from '../components/DisplayOptions';
 import ItemSelection from '../components/ItemSelection';
+import Layout from '../components/Layout';
 import Extensions from '../components/Extensions';
 import AZInspectorControls from '../components/AZInspectorControls';
 
@@ -62,6 +63,9 @@ const store = createReduxStore( 'alphalisting/slotfills', {
         },
         getItemSelection() {
             return ItemSelection;
+        },
+        getLayout() {
+            return Layout;
         },
         getExtensions() {
             return Extensions;
