@@ -28,17 +28,17 @@
     "release": "composer install && npm run build && composer makepot && composer install --no-dev --optimize-autoloader && wp-scripts plugin-zip && composer install && node ./bin/verify-package.mjs"
   },
   "devDependencies": {
-    "@wordpress/scripts": "^37.0.0",
+    "@wordpress/scripts": "^37.3.0",
     "adm-zip": "^0.6.1",
     "grunt": "^1.6.3",
     "grunt-cli": "^1.5.0",
     "grunt-sass": "^4.1.0",
     "grunt-wp-i18n": "^1.0.4",
     "grunt-wp-readme-to-markdown": "^2.1.0",
-    "sass": "^1.106.1"
+    "sass": "^1.108.2"
   },
   "dependencies": {
-    "@wordpress/icons": "^19.0.0",
+    "@wordpress/icons": "^21.1.0",
     "lodash": "^4.18.1",
     "uuid": "^14.0.3"
   }
