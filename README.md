@@ -2,10 +2,10 @@
 
 **Contributors:** [eslin87](https://profiles.wordpress.org/eslin87/)  
 **Tags:** a to z, a-z, index, listing, widget  
-**Requires at least:** 6.0  
-**Requires PHP:** 8.0  
-**Tested up to:** 7.1  
-**Stable tag:** 4.6.2  
+**Requires at least:** 6.6  
+**Requires PHP:** 8.3  
+**Tested up to:** 7.2  
+**Stable tag:** 4.6.3  
 **License:** GPLv2 or later  
 **License URI:** http://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -27,7 +27,8 @@ This section describes how to install the plugin and get it working.
 
 ### Requirements ###
 
-1. PHP 8.0 or higher is required.
+1. WordPress 6.6 or higher is required.
+1. PHP 8.3 or higher is required.
 1. The plugin requires mbstring to be enabled in the PHP installation. Without this feature, the plugin may behave unexpectedly or fail.
 
 ### Instructions ###
@@ -59,6 +60,18 @@ Comprehensive documentation is now available:
 
 
 ## Changelog ##
+
+### 4.6.3 ###
+
+* Bugfix: A theme that shows the same A-Z listing more than once on a page now shows the complete listing every time. Previously the second copy came out empty, and a letter list placed after the listing showed most letters without links.
+* Bugfix: The block preview in the editor no longer shows an error after you choose a wide or full-width alignment.
+* Bugfix: Fixed a site error on servers that are missing an optional part of PHP's multibyte text support.
+* Security: A very long custom alphabet or a very long title can no longer slow the site down.
+* Security: Listings shown inside the WordPress admin area, for example by page builders, no longer include other authors' unpublished drafts. They now match what site visitors see.
+* New: Block add-ons can now add their own settings to the block's "Layout" panel.
+* Change: Ready for WordPress 7.2, PHP 8.5, and PHP 8.6. The plugin no longer uses PHP features that PHP 8.6 retires, and unrealistically large column settings are now capped instead of causing PHP warnings.
+* Change: WordPress 6.6 or newer is now required, because the block editor needs it.
+* Change: PHP 8.3 or newer is now required. Sites on older PHP versions keep their current version of the plugin until their server's PHP is upgraded.
 
 ### 4.6.2 ###
 

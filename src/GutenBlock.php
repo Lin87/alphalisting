@@ -101,6 +101,13 @@ class GutenBlock extends Singleton {
 		register_block_type(
 			'alphalisting/block',
 			array(
+				// Must match registerBlockType() in scripts/blocks/index.js, or the server lacks
+				// attributes such as `align` and /wp/v2/block-renderer rejects the preview.
+				'api_version'     => 3,
+				'supports'        => array(
+					'align' => true,
+					'html'  => false,
+				),
 				'editor_script'   => 'alphalisting-block-editor',
 				'editor_style'    => 'alphalisting-block-editor',
 				'style'           => 'alphalisting-block',

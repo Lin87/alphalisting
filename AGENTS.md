@@ -8,8 +8,8 @@ This file tells AI coding agents how to work safely and effectively in this repo
 
 - **What this is:** A WordPress plugin that displays posts/pages/terms alphabetically (A–Z index), via a Gutenberg block, a shortcode, and a widget.
 - **Don't break:** The `[alphalisting]` shortcode attributes and behavior, the block's attributes, translations (`textdomain: alphalisting`), and public PHP hooks/filters — including their **legacy dashed aliases**.
-- **Runtime reqs:** PHP **≥ 8.0** (`mbstring`, polyfilled by `symfony/polyfill-mbstring`), WordPress **≥ 6.0**, tested up to **7.1**.
-- **Current version:** `4.6.2`. It must match in **three** places: the `Version:` header in `alphalisting.php`, `Stable tag` in `readme.txt`, and `version` in `package.json`.
+- **Runtime reqs:** PHP **≥ 8.3**, tested through **8.6** (`mbstring`, polyfilled by `symfony/polyfill-mbstring`), WordPress **≥ 6.6** (the block editor script needs `react-jsx-runtime`, added in 6.6), tested up to **7.2**.
+- **Current version:** `4.6.3`. It must match in **three** places: the `Version:` header in `alphalisting.php`, `Stable tag` in `readme.txt`, and `version` in `package.json`.
 - **There is no CI.** No `.github/` workflows exist — nothing runs on push. Local verification is the only gate.
 - **No regressions.** Nothing here is covered by tests, so a regression ships silently. See **No regressions** below.
 
@@ -79,6 +79,9 @@ There is **no `block.json`**. Registration is PHP-side in `src/GutenBlock.php`:
 - `attributes` are `json_decode`d from `scripts/blocks/attributes.json` (26 entries), then passed through the `alphalisting_get_gutenberg_attributes` filter.
 - `editor_script` `alphalisting-block-editor` loads `build/index.js` and reads its dependency list from `build/index.asset.php` — it **throws `\Error` if that file is missing**, so `npm run build` must have been run or the editor breaks.
 - `editor_style` ← `css/editor.css`; `style` ← `css/alphalisting-default.css`.
+- `api_version` and `supports` mirror `registerBlockType()` in `scripts/blocks/index.js`. Keep them in
+  step: a support declared only in JS adds an attribute the server does not know, and
+  `/wp/v2/block-renderer` then rejects the editor preview (this is what broke `align` before 4.6.3).
 - `render_callback` delegates to the registered `alphalisting` shortcode callback — **block and shortcode share one render path**, so a shortcode change is a block change.
 
 `scripts/blocks/shortcode-upgrader.js` migrates legacy shortcode blocks into real blocks; changing it can orphan existing content.
@@ -179,7 +182,7 @@ Further gotchas for anything on this pair:
 
 ## Dev environment setup
 
-PHP ≥ 8.0 with `mbstring`; Node ≥ 18; Composer.
+PHP ≥ 8.3 with `mbstring`; Node ≥ 18; Composer.
 
 ```bash
 npm ci || npm install
@@ -318,10 +321,12 @@ post preview or the `/wp/v2/block-renderer` REST endpoint, without publishing an
   names from the taxonomy, the section slug, and the current post, and the winner is `require`d. The
   filter right before `locate_template()` drops any name containing `./` or `../`; backslashes are
   normalized first because Windows treats them as separators and resolves `..` even through a folder
-  that does not exist. Keep that filter, and keep any new candidate behind it. Current WordPress
+  that does not exist. It also drops names containing a NUL byte: from PHP 8.6, `file_exists()`
+  (which `locate_template()` calls) throws a `ValueError` on one. Keep that filter, and keep any
+  new candidate behind it. Current WordPress
   releases (7.1, and security backports such as 6.0.17 and 6.8.11) also refuse such paths inside
   `locate_template()` via `_wp_is_template_path_allowed()`, but older patch releases (e.g. 6.8.3)
-  do not, and `Requires at least: 6.0` means the plugin's own filter is what protects them.
+  do not, and `Requires at least: 6.6` means the plugin's own filter is what protects them.
 - **Attribute-driven type selection goes through the listable helpers.**
   `alphalisting_filter_listable_post_types()` / `alphalisting_filter_listable_taxonomies()` keep a
   type when it is viewable *or* public — a superset of what the block editor (`viewable`) and the
@@ -329,6 +334,16 @@ post preview or the `/wp/v2/block-renderer` REST endpoint, without publishing an
   `alphalisting_query`) is deliberately not restricted.
 - **Known gap:** with `display="posts"`, `PostsTerms` and `ExcludeTerms` still read `taxonomy` raw
   to *filter* public posts by term. They print no term names, so nothing hidden is listed.
+  Likewise `ParentTermSlugOrId` resolves a `parent-term` slug in a raw, possibly non-public taxonomy,
+  so whether the listing comes back empty reveals whether that slug exists. Do not "fix" either by
+  dropping non-listable names there: a term filter that resolves to nothing *widens* the listing.
+- **Term names are printed as stored.** `Query::get_the_title()`'s `'post'`/`'term'` branches never
+  match (stored keys are `posts:`/`terms:`), so term titles skip the `term_name` filter. Names saved
+  through core are already entity-encoded. Escaping here would break `…_title_for_display__terms`
+  filters that return markup, and running `term_name` would `wptexturize` existing listings.
+- **Admin context.** `PostsQuery` pins `post_status` to public statuses plus readable `private` when
+  `is_admin()` and the caller set none, so admin-ajax renders match the front end instead of listing
+  every author's drafts.
 - **Anything that changes *which items* are fetched must live in `$query`.** `get_items()` reuses the
   items of an identical query within one request, keyed on display type, `$query`, user ID, and
   locale (`Shortcode\Query::get_request_items_key()`). A query part that changed the result through a

@@ -622,6 +622,10 @@ class Query {
 	 */
 	public function the_listing() {
 		global $post;
+
+		// alphalisting_cache() shares this instance, so an earlier loop may have left the offsets at the end.
+		$this->rewind();
+
 		if ( 'terms' === $this->type ) {
 			if ( is_array( $this->taxonomy ) ) {
 				$section = join( '_', $this->taxonomy );
@@ -654,11 +658,13 @@ class Query {
 		// $section can come straight from a shortcode attribute, so drop any candidate
 		// that would traverse out of the theme directory before it reaches `require`.
 		// Backslashes are path separators on Windows; normalize so validate_file() sees them.
+		// NUL bytes too: file_exists() in locate_template() throws a ValueError on them from PHP 8.6.
 		$templates = array_values(
 			array_filter(
 				$templates,
 				function( string $template ): bool {
-					return 0 === validate_file( str_replace( '\\', '/', $template ) );
+					return false === strpos( $template, "\0" )
+						&& 0 === validate_file( str_replace( '\\', '/', $template ) );
 				}
 			)
 		);
@@ -666,6 +672,19 @@ class Query {
 		_do_template( $this, locate_template( $templates ) );
 
 		wp_reset_postdata();
+	}
+
+	/**
+	 * Reset the letter and item loops to their initial state.
+	 *
+	 * @since 4.6.3
+	 * @return void
+	 */
+	private function rewind() {
+		$this->current_letter_offset = 0;
+		$this->current_item_offset   = 0;
+		$this->current_letter_items  = array();
+		$this->current_item          = null;
 	}
 
 	/**
@@ -778,7 +797,9 @@ class Query {
 		$this->current_letter_items = array();
 		$key                        = $this->alphabet->get_key_for_offset( $this->current_letter_offset );
 		if ( isset( $this->matched_item_indices[ $key ] ) ) {
-			$this->current_letter_items = &$this->matched_item_indices[ $key ];
+			// Copy, not reference: the `= array()` reset above would write through a reference
+			// and empty this letter in the stored index.
+			$this->current_letter_items = $this->matched_item_indices[ $key ];
 		}
 		++$this->current_letter_offset;
 	}

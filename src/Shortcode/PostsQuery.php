@@ -74,6 +74,12 @@ class PostsQuery extends Query {
 						'nopaging'       => true,
 					)
 				);
+				if ( is_admin() && ! isset( $query['post_status'] ) ) {
+					// In admin context WP_Query's default statuses include every author's
+					// drafts; match the front end instead.
+					$query['post_status'] = array_merge( array_values( get_post_stati( array( 'public' => true ) ) ), array( 'private' ) );
+					$query['perm']        = 'readable';
+				}
 				$items = ( new \WP_Query( $query ) )->posts;
 			}
 		}

@@ -5,7 +5,8 @@
  */
 
 import { useEffect, useMemo } from '@wordpress/element';
-import { FormTokenField, PanelBody, Placeholder, RangeControl, SelectControl, Spinner, ToggleControl, TextControl, __experimentalUnitControl as UnitControl, __experimentalSpacer as Spacer } from '@wordpress/components';
+import * as wpComponents from '@wordpress/components';
+import { FormTokenField, PanelBody, Placeholder, RangeControl, SelectControl, Spinner, ToggleControl, TextControl } from '@wordpress/components';
 import * as ServerSideRenderModule from '@wordpress/server-side-render';
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
@@ -23,9 +24,15 @@ import { MAX_COLUMN_WIDTH, MAX_POSTS_COLUMNS } from './constants';
 import defaults from './attributes.json';
 import ItemSelection from '../components/ItemSelection';
 import DisplayOptions from '../components/DisplayOptions';
+import Layout from '../components/Layout';
 import Extensions from '../components/Extensions';
 import AZInspectorControls from '../components/AZInspectorControls';
 import PostParent from '../components/PostParent';
+
+const UnitControl = wpComponents.UnitControl ?? wpComponents.__experimentalUnitControl;
+const Spacer = wpComponents.Spacer ?? wpComponents.__experimentalSpacer;
+
+const EXCLUDED_POST_TYPES = [ 'attachment' ];
 
 /**
  * Filters to kill any stale state when selections are changed in the editor
@@ -280,16 +287,23 @@ const sanitizePostTypeList = ( values ) => {
 
 const A_Z_Listing_Edit = ( { attributes, setAttributes } ) => {
 	const blockProps = useBlockProps();
-	const { postTypes, allTaxonomies } = useSelect( ( select ) => {
+	// Derive outside useSelect(): returning new arrays from it re-renders on every store change.
+	const { rawPostTypes, rawTaxonomies } = useSelect( ( select ) => {
 		const { getPostTypes, getTaxonomies } = select( coreStore );
-		const excludedPostTypes = [ 'attachment' ];
-		const filteredPostTypes = getPostTypes( { per_page: -1 } )?.filter(
-			( { viewable, slug } ) =>
-				viewable && ! excludedPostTypes.includes( slug )
-		);
-		const taxonomies = getTaxonomies() ?? [];
-		return { postTypes: filteredPostTypes, allTaxonomies: taxonomies };
-	} );
+		return {
+			rawPostTypes: getPostTypes( { per_page: -1 } ),
+			rawTaxonomies: getTaxonomies(),
+		};
+	}, [] );
+	const postTypes = useMemo(
+		() =>
+			rawPostTypes?.filter(
+				( { viewable, slug } ) =>
+					viewable && ! EXCLUDED_POST_TYPES.includes( slug )
+			),
+		[ rawPostTypes ]
+	);
+	const allTaxonomies = useMemo( () => rawTaxonomies ?? [], [ rawTaxonomies ] );
 
 	const postTypesMap = useMemo( () => {
 		if ( ! postTypes?.length ) return;
@@ -856,51 +870,59 @@ const A_Z_Listing_Edit = ( { attributes, setAttributes } ) => {
 						</PanelBody>
 
 						<PanelBody title={ __( 'Layout', 'alphalisting' ) } initialOpen={ false }>
-							<RangeControl
-								label={ __( 'Columns', 'alphalisting' ) }
-								value={ sanitizedColumns }
-								onChange={ ( value ) =>
-									setAttributes( { columns: sanitizeColumnCount( value ) } )
-								}
-								min={ 1 }
-								max={ MAX_POSTS_COLUMNS }
-								withInputField
-								required
-								__next40pxDefaultSize
-								__nextHasNoMarginBottom
-							/>
+							<Layout.Slot>
+								{ ( subFills ) => (
+									<>
+										<RangeControl
+											label={ __( 'Columns', 'alphalisting' ) }
+											value={ sanitizedColumns }
+											onChange={ ( value ) =>
+												setAttributes( { columns: sanitizeColumnCount( value ) } )
+											}
+											min={ 1 }
+											max={ MAX_POSTS_COLUMNS }
+											withInputField
+											required
+											__next40pxDefaultSize
+											__nextHasNoMarginBottom
+										/>
 
-							<UnitControl
-								label={ __( 'Column width', 'alphalisting' ) }
-								value={ sanitizedColumnWidth }
-								units={ LENGTH_UNITS }
-								onChange={ ( nextValue ) =>
-									setAttributes( {
-										'column-width': sanitizeLengthValue(
-											nextValue,
-											defaults['column-width'].default
-										),
-									} )
-								}
-								__next40pxDefaultSize
-								__nextHasNoMarginBottom
-							/>
+										<UnitControl
+											label={ __( 'Column width', 'alphalisting' ) }
+											value={ sanitizedColumnWidth }
+											units={ LENGTH_UNITS }
+											onChange={ ( nextValue ) =>
+												setAttributes( {
+													'column-width': sanitizeLengthValue(
+														nextValue,
+														defaults['column-width'].default
+													),
+												} )
+											}
+											__next40pxDefaultSize
+											__nextHasNoMarginBottom
+										/>
 
-							<UnitControl
-								label={ __( 'Column gap', 'alphalisting' ) }
-								value={ sanitizedColumnGap }
-								units={ LENGTH_UNITS }
-								onChange={ ( nextValue ) =>
-									setAttributes( {
-										'column-gap': sanitizeLengthValue(
-											nextValue,
-											defaults['column-gap'].default
-										),
-									} )
-								}
-								__next40pxDefaultSize
-								__nextHasNoMarginBottom
-							/>
+										<UnitControl
+											label={ __( 'Column gap', 'alphalisting' ) }
+											value={ sanitizedColumnGap }
+											units={ LENGTH_UNITS }
+											onChange={ ( nextValue ) =>
+												setAttributes( {
+													'column-gap': sanitizeLengthValue(
+														nextValue,
+														defaults['column-gap'].default
+													),
+												} )
+											}
+											__next40pxDefaultSize
+											__nextHasNoMarginBottom
+										/>
+
+										{ subFills }
+									</>
+								) }
+							</Layout.Slot>
 						</PanelBody>
 
 						<Extensions.Slot>

@@ -117,7 +117,15 @@ class Columns extends Extension {
 		}
 
 		if ( is_numeric( $value ) ) {
-			$value = (int) floor( (float) $value );
+			$number = (float) $value;
+			// Clamp before the (int) cast: INF and huge values (`1e999`) are not representable.
+			if ( $number < self::MIN_COLUMN_COUNT ) {
+				return self::MIN_COLUMN_COUNT;
+			}
+			if ( $number > self::MAX_COLUMN_COUNT ) {
+				return self::MAX_COLUMN_COUNT;
+			}
+			$value = (int) floor( $number );
 		} else {
 			return self::DEFAULT_COLUMN_COUNT;
 		}

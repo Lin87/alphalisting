@@ -32,6 +32,20 @@ class Strings {
 			return array();
 		}
 
+		// mb_substr() per character is quadratic. Invalid strings are scrubbed to match its
+		// substitution; the polyfill has no mb_scrub(), so they take the loop below.
+		if ( function_exists( 'mb_str_split' ) && function_exists( 'mb_check_encoding' ) ) {
+			$characters = null;
+			if ( mb_check_encoding( $string ) ) {
+				$characters = mb_str_split( $string );
+			} elseif ( extension_loaded( 'mbstring' ) && function_exists( 'mb_scrub' ) ) {
+				$characters = mb_str_split( mb_scrub( $string ) );
+			}
+			if ( is_array( $characters ) ) {
+				return $characters;
+			}
+		}
+
 		if ( extension_loaded( 'mbstring' ) || class_exists( '\\Symfony\\Polyfill\\Mbstring\\Mbstring' ) ) {
 			return array_map(
 				/**
@@ -67,8 +81,9 @@ class Strings {
 	}
 
 	/**
-	 * Perform a multibyte split operation if mbstring is loaded, else use explode.
+	 * Split a string into trimmed, non-empty fields.
 	 *
+	 * @since 4.6.3 No longer uses mb_split(), which PHP 8.6 deprecates.
 	 * @param string            $separator The character to mark each field.
 	 * @param string|array|null $value     The multibyte string to explode, or an array to pass through.
 	 * @return array<string> The fields extracted from $value by exploding.
@@ -76,10 +91,15 @@ class Strings {
 	public static function maybe_mb_split( string $separator, $value = null ): array {
 		$result = array();
 		if ( is_string( $value ) ) {
-			if ( extension_loaded( 'mbstring' ) || class_exists( '\\Symfony\\Polyfill\\Mbstring\\Mbstring' ) ) {
-				$result = mb_split( $separator, $value );
-			} else {
+			// Not mb_split() (deprecated in PHP 8.6). A literal separator cannot match inside a
+			// multibyte UTF-8 character, so explode() splits identically.
+			if ( '' !== $separator && strlen( $separator ) === strcspn( $separator, '\\^$.[]|()?*+{}' ) ) {
 				$result = explode( $separator, $value );
+			} else {
+				$result = preg_split( '/' . str_replace( '/', '\\/', $separator ) . '/u', $value );
+				if ( ! is_array( $result ) ) {
+					$result = '' === $separator ? array( $value ) : explode( $separator, $value );
+				}
 			}
 		} elseif ( is_array( $value ) ) {
 			$result = $value;
